@@ -1,0 +1,11 @@
+# MCP Example - Python Dependencies
+# This example has minimal dependencies
+# For production, you'd typically use:
+# - mcp library (official SDK)
+# - pydantic for validation
+# - python-dotenv for configuration
+
+# Optional: For more advanced examples
+# mcp>=0.1.0
+# pydantic>=2.0
+# python-dotenv>=1.0
