@@ -27,19 +27,24 @@ mcp-example/
 ## Files Explained
 
 ### `mcp_calculator_server.py`
+
 A simple MCP server that exposes calculator tools:
+
 - **add**: Add two numbers
 - **subtract**: Subtract two numbers
 - **multiply**: Multiply two numbers
 - **divide**: Divide two numbers
 
 **How it works:**
+
 1. Reads JSON requests from stdin
 2. Processes the request (list tools or call a tool)
 3. Returns JSON response to stdout
 
 ### `mcp_client_example.py`
+
 Demonstrates how to interact with an MCP server:
+
 1. Starts the server as a subprocess
 2. Lists available tools
 3. Calls various tools with arguments
@@ -48,16 +53,19 @@ Demonstrates how to interact with an MCP server:
 ## Installation & Usage
 
 ### Prerequisites
+
 - Python 3.8+
 
 ### Run the Example
 
 **Option 1: Run the demo client**
+
 ```bash
 python mcp_client_example.py
 ```
 
 This will:
+
 1. Start the MCP server
 2. List all available tools
 3. Execute several calculator operations
@@ -66,11 +74,13 @@ This will:
 **Option 2: Run server manually**
 
 Terminal 1 (Start the server):
+
 ```bash
 python mcp_calculator_server.py
 ```
 
 Terminal 2 (Send requests):
+
 ```bash
 # Send a request via stdin
 echo '{"method": "tools/list"}' | python mcp_calculator_server.py
@@ -79,6 +89,7 @@ echo '{"method": "tools/list"}' | python mcp_calculator_server.py
 ## MCP Protocol Format
 
 ### Request Format
+
 ```json
 {
   "method": "tools/list" or "tools/call",
@@ -90,6 +101,7 @@ echo '{"method": "tools/list"}' | python mcp_calculator_server.py
 ```
 
 ### Tool Listing Response
+
 ```json
 {
   "tools": [
@@ -99,8 +111,8 @@ echo '{"method": "tools/list"}' | python mcp_calculator_server.py
       "inputSchema": {
         "type": "object",
         "properties": {
-          "a": {"type": "number"},
-          "b": {"type": "number"}
+          "a": { "type": "number" },
+          "b": { "type": "number" }
         },
         "required": ["a", "b"]
       }
@@ -110,6 +122,7 @@ echo '{"method": "tools/list"}' | python mcp_calculator_server.py
 ```
 
 ### Tool Call Response
+
 ```json
 {
   "status": "success",
@@ -125,6 +138,7 @@ echo '{"method": "tools/list"}' | python mcp_calculator_server.py
 Tools are functions/capabilities that the MCP server exposes to AI models.
 
 **Example:**
+
 ```python
 "add": {
     "description": "Add two numbers",
@@ -140,6 +154,7 @@ Tools are functions/capabilities that the MCP server exposes to AI models.
 ```
 
 **How the model uses it:**
+
 1. Server advertises the `add` tool with its schema
 2. Model requests to use it: `"call_tool(add, {a: 5, b: 3})"`
 3. Server executes and returns result: `{status: "success", result: 8}`
@@ -150,6 +165,7 @@ Tools are functions/capabilities that the MCP server exposes to AI models.
 Resources are pieces of data/context that the server makes available to the model.
 
 **Example:**
+
 ```python
 "languages": {
     "description": "List of programming languages",
@@ -159,6 +175,7 @@ Resources are pieces of data/context that the server makes available to the mode
 ```
 
 **How the model uses it:**
+
 1. Server advertises resource with URI
 2. Model requests: `"read_resource(resource://languages)"`
 3. Server returns the data
@@ -166,6 +183,7 @@ Resources are pieces of data/context that the server makes available to the mode
 ## Extending the Example
 
 ### Add a New Calculator Tool
+
 ```python
 # In SimpleMCPServer.tools dict:
 "power": {
@@ -187,6 +205,7 @@ elif tool_name == "power":
 ```
 
 ### Add File Reading Tool
+
 ```python
 "read_file": {
     "description": "Read contents of a file",
@@ -248,6 +267,7 @@ MCP Server closed.
 ## Real-World Example
 
 An AI assistant could use MCP to:
+
 - Query a database tool to get user information
 - Call an email tool to send notifications
 - Access a file system tool to retrieve documents
